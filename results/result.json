@@ -1,0 +1,16 @@
+{
+ "name": "probe_data2vec",
+ "group": "VFM",
+ "stage": "S-infer",
+ "verdict": "pass",
+ "reason": "pretrained features beat random init",
+ "metric": "probe top1",
+ "value": 0.8076,
+ "chance": 0.435,
+ "first10_loss": null,
+ "last10_loss": null,
+ "gpu_h": 0.018,
+ "gpu": "1",
+ "date": "2026-12-14 15:45",
+ "notes": "hf:facebook/data2vec-vision-base; frozen features, mean-pooled; 10000 train crops"
+}
