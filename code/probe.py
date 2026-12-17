@@ -23,7 +23,7 @@ MODELS = {   # name: source            (phase)
     "beitv2": "timm:beitv2_base_patch16_224.in1k_ft_in1k",             # P2 M03 (fine-tuned checkpoint)
     "data2vec": "hf:facebook/data2vec-vision-base",                    # P2 M03
     "msn": "hf:facebook/vit-msn-small",                                # P2 M03
-    "mocov3": "hf-timm:nyu-visionx/moco-v3-vit-b",                     # P2 M03 (MoCo v3 ViT-B, timm format on HF)
+    "mocov3": "hf:nyu-visionx/moco-v3-vit-b",                     # P2 M03 (MoCo v3 ViT-B, timm format on HF)
     "ibot": "none:no public iBOT weights in timm / transformers",      # P2 M03 -> needs the official repo
     "eva02": "timm:eva02_small_patch14_224.mim_in22k",                 # P2 M03 (MIM pre-training)
     "dinov3": "hf:facebook/dinov3-vits16-pretrain-lvd1689m",           # P2 M03 (gated: needs HF login)
@@ -48,7 +48,10 @@ def build(src, pretrained):
         m = AutoModel.from_pretrained(name)
     else:
         m = AutoModel.from_config(AutoConfig.from_pretrained(name))
-    p = AutoImageProcessor.from_pretrained(name)
+    try:
+        p = AutoImageProcessor.from_pretrained(name)
+    except (OSError, ValueError):
+        return m, 224, (0.485, 0.456, 0.406), (0.229, 0.224, 0.225), lambda o: o.last_hidden_state.mean(1)
     size = p.size.get("height", p.size.get("shortest_edge", 224)) if isinstance(p.size, dict) else 224
     return m, size, p.image_mean, p.image_std, lambda o: o.last_hidden_state.mean(1)
 
